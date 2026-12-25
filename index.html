@@ -67,7 +67,7 @@ const cabinet=(c)=>{const {W,H,D,t,len,sp,fr}=c,top=2*P.base+len,k=apart?1:0;
  if(sp){tag('Guide',30,fr,c.zg+37+k*70);tag('Factory holes',W,c.cols[1],c.first+7*c.pitch)}else tag('Riser',25,fr,top+20+k*110)};
 const build=()=>{S.remove(G);G=new T.Group();S.add(G);tags.forEach(t=>t[0].remove());tags=[];
  if(cur==='eket')cabinet(M.eket);else if(cur==='metod')cabinet(M.metod);
- elseadd(geo[cur],cur==='mguide'||cur==='riser'?yel:hot,edge)};
+ else add(geo[cur],cur==='mguide'||cur==='riser'?yel:hot,edge)};
 const v3=new T.Vector3(),fit=()=>{const s=new T.Box3().setFromObject(G).getBoundingSphere(new T.Sphere()),f=Math.min(1,cam.aspect),d=s.radius/Math.sin(cam.fov*Math.PI/360)/f*1.04;
  const a=cur==='eket'||cur==='metod'?[-.42,-1,.3]:/bracket|guide|test/.test(cur)?[.75,-1,.8]:[.7,-1,.8];
  ctl.target.copy(s.center);cam.position.copy(s.center).add(v3.set(...a).normalize().multiplyScalar(d));ctl.minDistance=s.radius*.6;ctl.maxDistance=d*2.5;ctl.update()};
